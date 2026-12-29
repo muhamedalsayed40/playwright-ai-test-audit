@@ -6,6 +6,7 @@ accessibility. It also shows, with tests you can run, **what AI gets wrong when 
 By **Muhamed Alsayed**, Senior QA Engineer ·
 [freelancermap profile](https://www.freelancermap.de/profil/muhamed-alsayed)
 
+📊 [Latest test report](https://muhamedalsayed40.github.io/playwright-ai-test-audit/) ·
 🇩🇪 [Kurzfassung auf Deutsch](#kurzfassung-auf-deutsch)
 
 ## Start here
