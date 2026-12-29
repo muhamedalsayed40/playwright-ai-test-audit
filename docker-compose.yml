@@ -1,0 +1,19 @@
+services:
+  shop:
+    # Pinned by digest so a new shop release can never change a test result by itself.
+    image: bkimminich/juice-shop:v20.5.0@sha256:c9fee339f833aafdcd7da115c9b99409f2766de5e2882f0267838efafbfedd09
+    environment:
+      # Built-in configuration without the welcome banner and training pop-ups.
+      NODE_ENV: quiet
+    ports:
+      - '127.0.0.1:3000:3000'
+    healthcheck:
+      # The image has no shell or curl, so the check uses its Node binary.
+      test:
+        - CMD
+        - /nodejs/bin/node
+        - -e
+        - "fetch('http://localhost:3000/rest/admin/application-version').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 3s
+      timeout: 5s
+      retries: 30
